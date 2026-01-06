@@ -1,0 +1,147 @@
+/* ==========================================================
+   HOME PAGE (site-index) – Custom UI Course List
+   Theme: myboost (Boost-based)
+========================================================== */
+
+/* ---------- GLOBAL HOME WRAPPER ---------- */
+#page-site-index #page {
+    background: #ffffff;
+}
+
+/* ---------- MAIN TITLE (LMS Title) ---------- */
+#page-site-index #page-header h1 {
+    font-size: 36px;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #111827;
+}
+
+#page-site-index #page-header h1::after {
+    content: "Continue your learning to complete your course";
+    display: block;
+    text-align: left;
+    max-width: 1280px;
+    margin: 12px auto 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: #6b7280;
+}
+
+/* Subtitle under title */
+#page-site-index #page-header .lead {
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+/* ---------- SECTION TITLE ---------- */
+#page-site-index #frontpage-available-course-list > h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 30px;
+    margin-bottom: 24px;
+}
+
+/* ---------- COURSE LIST GRID ---------- */
+#page-site-index #frontpage-available-course-list .courses {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 10px;
+}
+
+/* ---------- COURSE CARD ---------- */
+#page-site-index .coursebox {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    border: none !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover */
+#page-site-index .coursebox:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Remove default spacing */
+#page-site-index .coursebox > .info {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+}
+
+/* ---------- TITLE + VIEW ---------- */
+#page-site-index .coursebox .coursename {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Course title */
+#page-site-index .coursebox .coursename a {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    text-decoration: none;
+}
+
+/* View button */
+#page-site-index .coursebox .coursename a::after {
+    content: "View";
+    display: inline-block;
+    margin-left: 16px;
+    padding: 6px 18px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 10px;
+    line-height: 1.2;
+    transition: background 0.2s ease;
+}
+
+#page-site-index .coursebox .coursename a:hover::after {
+    background: #1d4ed8;
+}
+
+/* ---------- TEACHER INFO ---------- */
+#page-site-index .coursebox .content {
+    margin-top: 10px;
+    padding: 0 !important;
+}
+
+#page-site-index .coursebox .teachers {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #111827;
+}
+
+#page-site-index .coursebox .teachers a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ---------- REMOVE IMAGE / SUMMARY ---------- */
+#page-site-index .coursebox .summary,
+#page-site-index .coursebox .courseimage {
+    display: none !important;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 991px) {
+    #page-site-index #frontpage-available-course-list .courses {
+        grid-template-columns: 1fr;
+    }
+
+    #page-site-index #page-header h1 {
+        font-size: 28px;
+    }
+}

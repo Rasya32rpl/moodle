@@ -1,0 +1,816 @@
+/* =========================================================
+   QUIZ ATTEMPT – FIGMA FINAL (HEADER + QUESTIONS SAFE)
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   GLOBAL FONT
+========================================================= */
+
+#page-mod-quiz-attempt {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* =========================================================
+   ===== HEADER AREA (BARU – FIGMA STYLE) =====
+========================================================= */
+
+/* Breadcrumb: HD / Topic 1 / TES UJIAN */
+#page-mod-quiz-attempt .breadcrumb {
+  font-size: 14px;
+  font-weight: 400;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+#page-mod-quiz-attempt .breadcrumb a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+#page-mod-quiz-attempt .breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Judul ujian */
+#page-mod-quiz-attempt h1,
+#page-mod-quiz-attempt .page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Meta opened (opsional) */
+#page-mod-quiz-attempt .quiz-meta,
+#page-mod-quiz-attempt .quiz-info {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+/* Garis pemisah header ke konten */
+#page-mod-quiz-attempt .quiz-header-divider {
+  width: 100%;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 16px 0 24px;
+}
+
+/* =========================================================
+   ===== QUESTION CARD (JANGAN DIUBAH – SUDAH BENAR) =====
+========================================================= */
+
+#page-mod-quiz-attempt .que {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px 20px 64px;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 16px;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* RESET INTERNAL */
+#page-mod-quiz-attempt .que .info,
+#page-mod-quiz-attempt .que .content,
+#page-mod-quiz-attempt .que .formulation,
+#page-mod-quiz-attempt .que .qtext,
+#page-mod-quiz-attempt .que .ablock,
+#page-mod-quiz-attempt .que .answer,
+#page-mod-quiz-attempt .que .answer > div {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+
+#page-mod-quiz-attempt .que .state,
+#page-mod-quiz-attempt .que .grade {
+  display: none;
+}
+
+/* =========================================================
+   QUESTION HEADER – FULL WIDTH LINE (SUDAH FIX)
+========================================================= */
+
+#page-mod-quiz-attempt .que .info {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+#page-mod-quiz-attempt .que .info h3.no {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+  margin: 0;
+}
+
+/* =========================================================
+   QUESTION TEXT
+========================================================= */
+
+#page-mod-quiz-attempt .que .qtext {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #000;
+}
+
+/* =========================================================
+   ANSWER CONTAINER
+========================================================= */
+
+#page-mod-quiz-attempt .que .ablock {
+  background: #f7f6f9;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+/* ANSWER ROW */
+#page-mod-quiz-attempt .que .answer .r0,
+#page-mod-quiz-attempt .que .answer .r1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+#page-mod-quiz-attempt .que .answer .r0:hover,
+#page-mod-quiz-attempt .que .answer .r1:hover {
+  background: #ecebff;
+}
+
+/* RADIO */
+#page-mod-quiz-attempt input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  appearance: none;
+  border: 1px solid #d1d5db;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  cursor: pointer;
+}
+
+#page-mod-quiz-attempt input[type="radio"]:checked {
+  border: 5px solid #6366f1;
+}
+
+/* ANSWER TEXT */
+#page-mod-quiz-attempt .que .answer label {
+  font-size: 14px;
+  color: #000;
+  cursor: pointer;
+}
+
+/* =========================================================
+   FLAG – TETAP DI BAWAH (AMAN)
+========================================================= */
+
+#page-mod-quiz-attempt .que .questionflag {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#page-mod-quiz-attempt .questionflagimage {
+  width: 22px;
+  height: 22px;
+  opacity: 0.8;
+}
+
+#page-mod-quiz-attempt .que .questionflag .aabtn {
+  font-size: 16px;
+  font-weight: 500;
+  color: #a0a6b4;
+  text-decoration: none;
+}
+
+/* =========================================================
+   QUIZ NAVIGATION – FIXED RIGHT PANEL (BOOST SAFE)
+   sesuai desain UIUX: nav selalu tampil & sejajar kanan attempt
+========================================================= */
+
+#page-mod-quiz-attempt {
+
+  /* -----------------------------
+     1) Kasih ruang di kanan konten untuk panel nav
+     (supaya attempt tidak ketutup panel)
+  ----------------------------- */
+
+  /* -----------------------------
+     4) Styling card quiz navigation (Figma)
+  ----------------------------- */
+  #mod_quiz_navblock.card {
+    background: #ffffff !important;
+    border: 1px solid #E4E4E7 !important;
+    border-radius: 16px !important;
+    padding: 18px !important;
+    margin: 0 !important;
+  }
+
+  #mod_quiz_navblock .card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 12px 0;
+  }
+
+  #mod_quiz_navblock .qn_buttons {
+    background: #D1D1D1;
+    border-radius: 12px;
+    padding: 14px;
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+
+  #mod_quiz_navblock .qnbutton {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid transparent !important;
+    background: #ffffff !important;
+    color: #000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #mod_quiz_navblock .qnbutton.thispage {
+    background: #2563EB !important;
+    color: #fff !important;
+  }
+
+  #mod_quiz_navblock .qnbutton.notanswered,
+  #mod_quiz_navblock .qnbutton.notyetanswered {
+    background: #F3F4F6 !important;
+    color: #000 !important;
+  }
+
+  #mod_quiz_navblock .qnbutton.flagged {
+    border: 2px solid #F59E0B !important;
+  }
+
+  #mod_quiz_navblock .endtestlink {
+    margin-top: 12px;
+    display: inline-block;
+  }
+
+  #mod_quiz_navblock .endtestlink a {
+    color: #2563EB;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  #mod_quiz_navblock .endtestlink a:hover {
+    text-decoration: underline;
+  }
+
+  /* -----------------------------
+     5) Mobile: nav turun ke bawah (supaya tidak fixed)
+  ----------------------------- */
+  @media (max-width: 992px) {
+    #page-content {
+      padding-right: 24px !important;
+    }
+
+    #theme_boost-drawers-blocks.drawer-right {
+      position: static !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      top: auto !important;
+      right: auto !important;
+      max-height: none !important;
+      margin-top: 24px;
+    }
+
+    #theme_boost-drawers-blocks .drawercontent {
+      overflow: visible !important;
+      max-height: none !important;
+    }
+
+    #mod_quiz_navblock .qn_buttons {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+}
+
+/* =========================================================
+   QUIZ ATTEMPT LAYOUT – MATCH UIUX
+   - Centered container
+   - Left attempt + right nav aligned
+========================================================= */
+
+/* =========================================================
+   QUIZ NAVIGATION – MATCH UIUX STYLE
+========================================================= */
+
+#page-mod-quiz-attempt {
+
+  /* Card nav sesuai UIUX */
+  #mod_quiz_navblock.card {
+    border-radius: 16px !important;
+    border: 1px solid #E4E4E7 !important;
+    padding: 18px !important;
+  }
+
+  /* Summary line (Answered | Not answered | Marked) */
+  #mod_quiz_navblock .quiznavsummary {
+    font-size: 12px !important;
+    color: #6B7280 !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* Area tombol nomor: abu-abu besar seperti desain */
+  #mod_quiz_navblock .qn_buttons {
+    background: #D1D1D1 !important;
+    border-radius: 12px !important;
+    padding: 14px !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, 44px) !important;
+    gap: 10px !important;
+    justify-content: start !important;
+  }
+
+  /* Reset style default moodle/bootstrap */
+  #mod_quiz_navblock .qnbutton {
+    all: unset !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    color: #000 !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+
+  /* Hilangkan garis aneh/pseudo element */
+  #mod_quiz_navblock .qnbutton::before,
+  #mod_quiz_navblock .qnbutton::after,
+  #mod_quiz_navblock .qnbutton .thispageholder,
+  #mod_quiz_navblock .qnbutton .trafficlight {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* current */
+  #mod_quiz_navblock .qnbutton.thispage {
+    background: #2563EB !important;
+    color: #fff !important;
+  }
+
+  /* hover */
+  #mod_quiz_navblock .qnbutton:hover {
+    background: #EDE9FE !important;
+  }
+
+  /* not answered */
+  #mod_quiz_navblock .qnbutton.notanswered,
+  #mod_quiz_navblock .qnbutton.notyetanswered {
+    background: #F3F4F6 !important;
+    color: #000 !important;
+  }
+
+  /* flagged */
+  #mod_quiz_navblock .qnbutton.flagged {
+    outline: 2px solid #F59E0B !important;
+  }
+
+  /* Finish attempt link */
+  #mod_quiz_navblock .endtestlink a {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #2563EB !important;
+  }
+}
+
+/* =========================================================
+   TIMER – MATCH UIUX (pill + icon)
+========================================================= */
+
+#page-mod-quiz-attempt {
+
+  /* Wrapper supaya ke kanan atas */
+  #quiz-timer-wrapper {
+    justify-content: flex-end !important;
+    margin-top: -10px !important;
+    margin-bottom: 18px !important;
+  }
+
+  /* Pill timer */
+  #quiz-timer {
+    background: #E5E7EB !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  /* Tambahin icon jam sebelum teks */
+  #quiz-timer::before {
+    content: "🕒";
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  /* Tombol Hide samain style */
+  #toggle-timer {
+    background: #E5E7EB !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+  }
+}
+
+/* =========================================================
+   FINAL LOCK – QUIZ ATTEMPT LAYOUT + NAV UIUX
+========================================================= */
+/* =========================================================
+   QUIZ NAV – FIXED AFTER ALIGN TO FIRST QUESTION
+========================================================= */
+
+/* =========================================================
+   QUIZ NAV – ALIGN TO FIRST QUESTION + FIXED
+========================================================= */
+
+/* ===============================
+   FINAL LAYOUT – STABLE VERSION
+================================ */
+
+#page-mod-quiz-attempt #page-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 24px 40px; /* 🔥 dari 40px jadi 24px */
+}
+
+/* ✅ wrapper grid FIX */
+#page-mod-quiz-attempt .quiz-layout-wrapper {
+  display: grid;
+  grid-template-columns: 820px 360px; /* 🔥 lebar kiri dikunci */
+  gap: 32px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+/* kolom kiri */
+#page-mod-quiz-attempt .quiz-main {
+  width: 820px;       /* 🔥 sama dengan grid */
+  max-width: 820px;
+}
+
+/* kolom kanan sticky */
+#page-mod-quiz-attempt .quiz-nav-wrapper {
+  position: sticky;
+  top: 140px;
+  align-self: start;
+}
+
+/* matikan drawer boost bawaan */
+#page-mod-quiz-attempt #theme_boost-drawers-blocks.drawer-right {
+  display: none !important;
+}
+
+#page-mod-quiz-attempt .drawer-toggle,
+#page-mod-quiz-attempt button[data-action="toggle-drawer"],
+#page-mod-quiz-attempt .drawer-toggler {
+  display: none !important;
+}
+
+/* timer harus span 2 kolom */
+#page-mod-quiz-attempt #quiz-timer-wrapper {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  margin-bottom: 18px !important;
+}
+
+/* ==============================
+   QUIZ NAV BUTTON – FINAL UIUX
+============================== */
+
+#page-mod-quiz-attempt #mod_quiz_navblock .qnbutton {
+  all: unset !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  background: #ffffff !important;
+  color: #000 !important;
+  border: 1px solid transparent !important;
+}
+
+/* 🔵 halaman aktif */
+#page-mod-quiz-attempt #mod_quiz_navblock .qnbutton.thispage {
+  background: #2563EB !important;
+  color: #ffffff !important;
+}
+
+/* 🔵 sudah dijawab */
+#page-mod-quiz-attempt #mod_quiz_navblock .qnbutton.answersaved {
+  background: #2563EB !important;
+  color: #ffffff !important;
+}
+
+/* ⚪ belum dijawab */
+#page-mod-quiz-attempt #mod_quiz_navblock .qnbutton.notyetanswered,
+#page-mod-quiz-attempt #mod_quiz_navblock .qnbutton.notanswered {
+  background: #F3F4F6 !important;
+  color: #000 !important;
+}
+
+/* 🟡 flagged */
+#page-mod-quiz-attempt #mod_quiz_navblock .qnbutton.flagged {
+  outline: 2px solid #F59E0B !important;
+}
+
+/* hover (optional) */
+#page-mod-quiz-attempt #mod_quiz_navblock .qnbutton:hover {
+  background: #EDE9FE !important;
+}
+
+/* ============================
+   QUIZ NAV SUMMARY CUSTOM
+============================ */
+
+#page-mod-quiz-attempt #mod_quiz_navblock .quiznavsummary-custom {
+  margin-top: 10px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: #6B7280;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#page-mod-quiz-attempt #mod_quiz_navblock .quiznavsummary-custom b {
+  color: #111827;
+}
+
+#page-mod-quiz-attempt #mod_quiz_navblock .quiznavsummary-custom .divider {
+  color: #9CA3AF;
+}
+
+/* styling opened biar turun & lebih rapi */
+#page-mod-quiz-attempt .quiz-opened-info {
+  display: block;
+  margin-top: 0 !important;
+  margin-bottom: 26px !important;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* =========================================
+   NAIKIN AREA QUESTION + NAV
+   mirip desain figma (lebih rapat ke atas)
+========================================= */
+
+/* page content jangan terlalu turun */
+#page-mod-quiz-attempt #page-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 24px 40px; /* 🔥 dari 40px jadi 24px */
+}
+
+/* jarak header ke layout wrapper diperkecil */
+#page-mod-quiz-attempt .quiz-layout-wrapper {
+  margin-top: 10px !important; /* 🔥 dari 24px jadi 10px */
+}
+
+/* rapikan title + opened biar gak terlalu jauh */
+#page-mod-quiz-attempt h1 {
+  margin-bottom: 4px !important;
+}
+
+#page-mod-quiz-attempt .quiz-opened-info {
+  margin-top: 4px !important;
+  margin-bottom: 12px !important; /* 🔥 kecilin jarak */
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* breadcrumb jangan kasih jarak besar */
+#page-mod-quiz-attempt .breadcrumb {
+  margin-bottom: 6px !important;
+}
+
+/* OPTIONAL: kadang region-main-box bikin tinggi kosong */
+#page-mod-quiz-attempt #region-main-box {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+#page-mod-quiz-attempt #region-main {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* HILANGKAN SPACE KOSONG DI ATAS QUIZ ATTEMPT */
+#page-mod-quiz-attempt .tertiary-navigation {
+  display: none !important;
+}
+
+/* kalau masih ada jarak dari activity header / padding bawaan */
+#page-mod-quiz-attempt #region-main-box {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* rapikan supaya konten naik */
+#page-mod-quiz-attempt #region-main {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* ============================
+   MODERN HEADER (QUIZ ATTEMPT)
+   ============================ */
+body#page-mod-quiz-attempt #page-header {
+  padding: 24px 0 10px !important;
+  border-bottom: 1px solid #eee !important;
+  background: #fff !important;
+}
+
+/* breadcrumb lebih kecil & clean */
+body#page-mod-quiz-attempt #page-header .breadcrumb {
+  margin-bottom: 12px !important;
+  font-size: 13px !important;
+  color: #6b7280 !important;
+}
+
+body#page-mod-quiz-attempt #page-header .breadcrumb a {
+  color: #2563eb !important;
+  text-decoration: none !important;
+}
+
+body#page-mod-quiz-attempt #page-header .breadcrumb a:hover {
+  text-decoration: underline !important;
+}
+
+/* icon dibuat modern */
+body#page-mod-quiz-attempt #page-header .page-header-image .activityiconcontainer {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 16px !important;
+  background: #f3f4f6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06) !important;
+}
+
+/* ukuran icon */
+body#page-mod-quiz-attempt #page-header .page-header-image img {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* title lebih tegas */
+body#page-mod-quiz-attempt #page-header h1.h2 {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+}
+
+/* opened info dijadikan badge text modern */
+body#page-mod-quiz-attempt .quiz-opened-wrapper {
+  margin-top: 6px !important;
+}
+
+body#page-mod-quiz-attempt .quiz-opened-info {
+  font-size: 13px !important;
+  color: #6b7280 !important;
+  padding: 6px 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  border-radius: 12px !important;
+  background: #f9fafb !important;
+  border: 1px solid #eef2f7 !important;
+}
+
+/* buat jarak header ke body lebih rapat */
+body#page-mod-quiz-attempt #page-content {
+  padding-top: 18px !important;
+}
+
+body.pagelayout-secure#page-mod-quiz-attempt 
+.activity-header 
+.activity-dates {
+  display: none !important;
+}
+
+/* Bikin card-body jadi flex agar bisa membagi ruang header + content */
+#mod_quiz_navblock .card-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Bagian konten (yang berisi nomor soal + finish attempt) ikut fleksibel */
+#mod_quiz_navblock .card-text.content {
+    flex: 1 1 auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Bagian tombol nomor soal dibuat scroll */
+#mod_quiz_navblock .qn_buttons {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 14px;     /* jarak kanan lebih lega */    
+    box-sizing: border-box;
+
+    scrollbar-gutter: stable; /* biar scrollbar ga makan space isi */
+}
+
+/* Optional: biar scroll smooth dan tampilan lebih rapi */
+#mod_quiz_navblock .qn_buttons::-webkit-scrollbar {
+    width: 6px;
+}
+
+#mod_quiz_navblock .qn_buttons::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+
+
+
+
+/* ===========================================
+   HIDE BACK BUTTON (QUIZ ATTEMPT ONLY)
+=========================================== */
+
+#page-mod-quiz-attempt a.btn[href*="return"],
+#page-mod-quiz-attempt a.btn[href*="course"],
+#page-mod-quiz-attempt a.btn[href*="view.php"],
+#page-mod-quiz-attempt .singlebutton,
+#page-mod-quiz-attempt .singlebutton form,
+#page-mod-quiz-attempt .singlebutton input,
+#page-mod-quiz-attempt .singlebutton button {
+  display: none !important;
+}
+
+/* mobile */
+@media (max-width: 992px) {
+  #page-mod-quiz-attempt #page-content {
+    max-width: 100%;
+  }
+
+  #page-mod-quiz-attempt .quiz-layout-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  #page-mod-quiz-attempt .quiz-main {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #page-mod-quiz-attempt .quiz-nav-wrapper {
+    position: static;
+    margin-top: 24px;
+  }
+}

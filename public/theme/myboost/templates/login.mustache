@@ -1,0 +1,33 @@
+{{> theme_myboost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div class="login-bg">
+  <div class="login-card {{#error}}shake{{/error}}">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <img src="{{config.wwwroot}}/theme/myboost/pix/lintasarta-logo.png" alt="Logo" />
+      </div>
+
+      <!-- Judul -->
+      <h1 class="login-title">Login</h1>
+      <p class="login-subtitle">Selamat datang, silahkan masukkan akun anda</p>
+
+      <!-- ERROR MESSAGE LOGIN -->
+      {{#error}}
+      <div class="alert alert-danger loginerrors mt-3">
+          {{{error}}}
+      </div>
+      {{/error}}
+
+      <!-- FORM LOGIN MOODLE -->
+      {{{ output.main_content }}}
+
+  </div>
+</div>
+
+{{> theme_myboost/footer }}
+</body>
+</html>

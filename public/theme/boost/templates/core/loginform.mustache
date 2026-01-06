@@ -1,0 +1,35 @@
+<form action="{{loginurl}}" method="post" class="login-form">
+
+    <input type="hidden" name="logintoken" value="{{logintoken}}">
+    
+    <input
+        type="text"
+        name="username"
+        placeholder="Username"
+        class="login-input"
+        autocomplete="username"
+    />
+
+    <!-- PASSWORD -->
+    <div class="password-wrapper">
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            class="login-input"
+            autocomplete="current-password"
+        />
+        <a class="forgot-password"
+           href="{{config.wwwroot}}/login/forgot_password.php">
+           Forgot password?
+        </a>
+    </div>
+
+    <!-- Remember me -->
+    <label class="remember-wrapper">
+        <input type="checkbox" name="rememberusername" class="remember-checkbox">
+        <span class="remember-text">Remember me</span>
+    </label>
+
+    <button type="submit" class="login-button">Login</button>
+</form>

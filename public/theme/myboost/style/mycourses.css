@@ -1,0 +1,555 @@
+/* ==========================================================
+   MY COURSES – LIST VIEW (FIGMA STYLE)
+========================================================== */
+
+.pagelayout-mycourses 
+[data-region="courses-view"][data-display="list"] 
+.list-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ==========================================================
+   COURSE ROW (CARD STYLE)
+========================================================== */
+
+.pagelayout-mycourses 
+.course-listitem {
+    background: #ffffff;
+    border: none !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.06);
+    transition: all 0.2s ease;
+}
+
+.pagelayout-mycourses 
+.course-listitem:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+}
+
+/* remove default bootstrap border */
+.pagelayout-mycourses 
+.course-listitem {
+    border-bottom: none !important;
+}
+
+/* ==========================================================
+   IMAGE (LEFT)
+========================================================== */
+
+.pagelayout-mycourses 
+.course-listitem .list-image {
+    height: 96px;
+    width: 96px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* ==========================================================
+   COURSE INFO (MIDDLE)
+========================================================== */
+
+.pagelayout-mycourses 
+.course-listitem .coursename {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    text-decoration: none;
+}
+
+.pagelayout-mycourses 
+.course-listitem .coursename:hover {
+    color: #2563eb;
+}
+
+.pagelayout-mycourses 
+.course-listitem .categoryname {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* ==========================================================
+   ACTION AREA (RIGHT)
+========================================================== */
+
+.pagelayout-mycourses 
+.course-listitem .menu {
+    align-items: center;
+}
+
+.pagelayout-mycourses 
+.course-listitem .coursemenubtn {
+    border-radius: 999px;
+}
+
+/* ==========================================================
+   ROW ALIGNMENT FIX
+========================================================== */
+
+.pagelayout-mycourses 
+.course-listitem .row {
+    align-items: center;
+}
+
+.course-overview-wrapper {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  font-family: Arial, sans-serif;
+}
+
+/* TOOLBAR */
+.course-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.toolbar-select {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+/* SEARCH INPUT */
+.toolbar-search {
+  flex: 1;
+  position: relative;
+}
+
+.toolbar-search input {
+  width: 100%;
+  padding: 10px 44px 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+.toolbar-search input:focus {
+  border-color: #2e6bff;
+  box-shadow: 0 0 0 3px rgba(46, 107, 255, 0.12);
+}
+
+.search-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  opacity: 0.6;
+}
+
+/* COURSE LIST */
+.course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.course-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  border: 1px solid #eee;
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.05);
+  transition: 0.2s;
+}
+
+.course-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.08);
+}
+
+/* THUMB */
+.course-thumb {
+  width: 120px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.course-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* INFO */
+.course-info {
+  flex: 1;
+}
+
+.course-info h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #111;
+}
+
+.course-info p {
+  font-size: 13px;
+  margin: 2px 0;
+  color: #555;
+}
+
+/* BUTTON */
+.course-btn {
+  background: #2e6bff;
+  color: white;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.course-btn:hover {
+  background: #1d55d8;
+}
+
+/* ==========================================================
+   TOOLBAR FIGMA STYLE
+========================================================== */
+.pagelayout-mycourses [data-region="filter"] {
+    gap: 14px !important;
+    padding: 18px 0;
+}
+
+.pagelayout-mycourses [data-region="filter"] .btn-outline-secondary,
+.pagelayout-mycourses [data-region="filter"] input.form-control {
+    height: 44px;
+    border-radius: 12px !important;
+    border: 1px solid #E5E7EB !important;
+    background: #fff !important;
+    font-size: 14px;
+    color: #374151;
+    box-shadow: none !important;
+}
+
+/* dropdown button */
+.pagelayout-mycourses [data-region="filter"] .dropdown-toggle {
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* search input */
+.pagelayout-mycourses [data-region="filter"] input.form-control {
+    padding-left: 14px !important;
+    padding-right: 44px !important;
+}
+
+/* focus states */
+.pagelayout-mycourses [data-region="filter"] input.form-control:focus,
+.pagelayout-mycourses [data-region="filter"] .btn-outline-secondary:focus {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.15) !important;
+}
+
+/* dropdown menu */
+.pagelayout-mycourses .dropdown-menu {
+    border-radius: 12px;
+    padding: 6px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.08);
+}
+
+.pagelayout-mycourses .dropdown-item {
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.pagelayout-mycourses .dropdown-item:hover {
+    background: #EFF6FF;
+    color: #1D4ED8;
+}
+
+/* ==========================================================
+   VIEW BUTTON (REAL BUTTON)
+========================================================== */
+
+.pagelayout-mycourses .course-listitem .btn-view-course {
+    background: #2563eb;
+    color: #fff !important;
+    padding: 8px 24px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.pagelayout-mycourses .course-listitem .btn-view-course:hover {
+    background: #1d4ed8;
+}
+
+.pagelayout-mycourses .col-md-1.menu {
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.pagelayout-mycourses .btn-view-course {
+  margin-right: 10px;
+}
+
+
+.pagelayout-mycourses a.aalink.coursename {
+  display: inline;              /* pastikan link hanya selebar teks */
+  text-decoration: none;        /* hilangkan underline default */
+}
+
+/* FIX underline dobel pada coursename */
+.pagelayout-mycourses a.aalink.coursename,
+.pagelayout-mycourses a.aalink.coursename:focus,
+.pagelayout-mycourses a.aalink.coursename:active {
+    outline: none !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+    background: transparent !important;
+}
+
+.pagelayout-mycourses a.aalink.coursename {
+    text-decoration: none !important;
+}
+
+.pagelayout-mycourses a.aalink.coursename:hover {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+/* ==========================================================
+   MY COURSES (courses-view) - FIGMA CARD STYLE + 2 COL GRID
+========================================================== */
+
+/* =========================
+   1) GRID: paksa 2 course per baris
+   (container tetap sempit)
+========================= */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] .card-grid > .col {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+/* Mobile: 1 kolom */
+@media (max-width: 768px) {
+    .pagelayout-mycourses [data-region="courses-view"][data-display="card"] .card-grid > .col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+
+/* =========================
+   2) CARD CONTAINER: jadi row (image kiri, info kanan)
+========================= */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 18px;
+
+    border-radius: 18px !important;
+    border: 1px solid #E5E7EB !important;
+    padding: 18px !important;
+    background: #fff !important;
+
+    position: relative;
+    overflow: hidden;
+
+    /* ✅ tinggi card ditambah */
+    min-height: 210px !important;
+
+    width: 100%;
+}
+
+
+/* =========================
+   3) IMAGE SECTION kiri
+========================= */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card > a {
+    display: block;
+    flex: 0 0 auto;
+    width: auto !important;
+}
+
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card .card-img-top {
+    width: 200px !important;
+    height: 130px !important;
+    flex: 0 0 200px !important;
+
+    border-radius: 16px !important;
+    background-size: cover !important;
+    background-position: center !important;
+
+    margin: 0 !important;
+}
+
+
+/* =========================
+   4) CONTENT kanan
+========================= */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card .course-info-container {
+    flex: 1;
+    padding: 0 !important;
+    min-width: 0;
+
+    /* ✅ supaya tinggi kanan ikut card */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Title */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card .coursename {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    text-decoration: none;
+    line-height: 1.3;
+}
+
+/* Category / muted */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card .categoryname {
+    font-size: 13px;
+    color: #6B7280;
+    margin-top: 4px;
+}
+
+
+/* =========================
+   5) MENU titik tiga: pojok kanan atas
+========================= */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card .card-footer.menu {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+/* Hilangkan whitespace bawaan footer wrapper */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card .d-flex.align-items-start {
+    margin: 0 !important;
+}
+
+
+/* =========================
+   6) BUTTON View Course style (optional)
+========================= */
+/* =========================
+   CONTENT kanan tetap center
+========================= */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] 
+.course-card .course-info-container {
+    flex: 1;
+    padding: 0 !important;
+    min-width: 0;
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important; /* ✅ ini yg bikin judul center vertikal */
+}
+
+/* =========================
+   View Course: pojok kanan bawah (tidak ganggu judul)
+========================= */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] 
+.course-card .course-view-link {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #1a73e8;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* panah */
+.pagelayout-mycourses [data-region="courses-view"][data-display="card"] 
+.course-card .course-view-link::after {
+    content: "→";
+    font-size: 16px;
+}
+
+
+
+/* =========================
+   7) RESPONSIVE: mobile jadi column
+========================= */
+@media (max-width: 768px) {
+    .pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card {
+        flex-direction: column !important;
+        align-items: flex-start;
+        gap: 14px;
+        min-height: unset !important;
+    }
+
+    .pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card .card-img-top {
+        width: 100% !important;
+        height: 170px !important;
+        flex: 0 0 auto !important;
+    }
+
+    .pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-card > a {
+        width: 100% !important;
+    }
+
+    .pagelayout-mycourses [data-region="courses-view"][data-display="card"] .course-view-link {
+        align-self: flex-start !important;
+        margin-top: 14px !important;
+    }
+}
+
+
+
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 768px) {
+    .pagelayout-mycourses 
+    .course-listitem {
+        padding: 16px !important;
+    }
+
+    .pagelayout-mycourses 
+    .course-listitem .list-image {
+        width: 72px;
+        height: 72px;
+    }
+}

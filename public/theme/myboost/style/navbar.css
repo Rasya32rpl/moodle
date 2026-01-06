@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+/* === HOME PAGE === */
+@import "home.css";
+
+
+.navbar.my-navbar {
+  height: 70px;
+  background: #fff;
+  border-bottom: 1px solid #E4E4E7;
+  font-family: 'Inter', sans-serif;
+}
+
+.navbar.my-navbar .container-fluid {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* LOGO */
+.navbar.my-navbar .navbar-logo {
+  height: 40px;
+  margin-left: 10px;
+  object-fit: contain;
+}
+
+/* MENU */
+.navbar.my-navbar .primary-navigation {
+  margin-left: 120px;
+}
+
+.navbar.my-navbar .primary-navigation .nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.navbar.my-navbar .primary-navigation .nav-link {
+  font-size: 18px;
+  font-weight: 400;
+  color: #323232;
+  line-height: 22px;
+  padding: 0;
+}
+
+.navbar.my-navbar .primary-navigation .nav-link:hover,
+.navbar.my-navbar .primary-navigation .nav-link.active {
+  color: #2563EB;
+}
+
+/* MATIKAN SEMUA UNDERLINE */
+.navbar.my-navbar .nav-link::before,
+.navbar.my-navbar .nav-link::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* RIGHT */
+#usernavigation {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* AVATAR */
+.usermenu .avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #E4E4E7;
+}
+
+/* HIDE TAB BAWAH */
+/* ===============================
+   HIDE secondary nav (default)
+================================ */
+
+
+/* SHOW secondary nav on all pages that have it */
+.secondary-navigation {
+  display: block !important;
+  margin-top: 16px;
+}
+
+
+/* MOBILE */
+@media (max-width: 992px) {
+  .navbar.my-navbar {
+    height: 72px;
+  }
+
+  .navbar.my-navbar .primary-navigation {
+    display: none;
+  }
+
+  .navbar.my-navbar .navbar-logo {
+    height: 40px;
+    margin-left: 0;
+  }
+}

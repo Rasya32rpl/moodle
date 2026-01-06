@@ -1,0 +1,5 @@
+/* Hide bagian kanan secure navbar agar tampil kosong seperti SEB */
+.navbar.my-navbar .language-menu,
+.navbar.my-navbar .ms-auto.nav-link {
+  display: none !important;
+}
